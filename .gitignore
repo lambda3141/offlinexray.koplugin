@@ -1,8 +1,14 @@
 similar/
 xray.koplugin.zip
+offlinexray.koplugin.zip
 scratch/
 .wrangler/
 *.log
 *.log.old
 __pycache__/
 *.pyc
+epub-xray/inbox/*.epub
+epub-xray/work/*
+!epub-xray/work/.gitkeep
+epub-xray/output/*
+!epub-xray/output/.gitkeep
