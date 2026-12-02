@@ -29,10 +29,10 @@ There are only **two parts** to this project, and you only set up Part 1 once:
 
 ## Part 1: Install the Plugin on Your E-Reader (One-Time Setup)
 
-### Step 1: Download This Repository
-1. On this GitHub page, click the green **Code** button near the top right, then click **Download ZIP**.
-2. Unzip the downloaded file on your computer. You will get a folder named `offlinexray.koplugin-main`.
-3. Rename that folder to **`offlinexray.koplugin`** (remove the `-main` at the end — this exact folder name is important so KOReader recognizes it as a plugin).
+### Step 1: Download the Plugin ZIP
+1. Open the **[Latest Release](https://github.com/lambda3141/offlinexray.koplugin/releases/latest)** page on GitHub.
+2. Under **Assets**, download **`offlinexray.koplugin.zip`**.
+3. Unzip `offlinexray.koplugin.zip` on your computer. Inside, you will see a ready-to-use folder named **`offlinexray.koplugin`**.
 
 ### Step 2: Copy the Plugin to Your E-Reader
 1. Plug your e-reader into your computer with a USB cable so it shows up as a drive (for example, `D:\` on Windows or a mounted volume on Mac/Linux).
@@ -41,8 +41,7 @@ There are only **two parts** to this project, and you only set up Part 1 once:
    - **Kobo:** `<Kobo Drive>/.adds/koreader/plugins/`
    - **Android:** `Internal Storage/koreader/plugins/`
 3. **If you previously installed the original `xray.koplugin`**, delete the old `xray.koplugin` folder from `plugins/` so the two plugins do not conflict.
-4. Copy the **`offlinexray.koplugin`** folder into `koreader/plugins/`.
-   - *Optional:* You can delete the `epub-xray` subfolder inside the copy on your e-reader to save a tiny bit of space (keep the original `offlinexray.koplugin` folder on your computer so you still have `epub-xray/` for generating book files).
+4. Copy the unzipped **`offlinexray.koplugin`** folder into `koreader/plugins/`.
 5. Check that your e-reader's folder looks like this:
 
 ```text
@@ -68,21 +67,22 @@ koreader/
 
 ## Part 2: Generate an X-Ray File for a Book (On Your Computer)
 
-Keep the unzipped `offlinexray.koplugin` folder somewhere convenient on your computer (for example, on your Desktop). Inside it is a folder called **`epub-xray/`**:
+### Step 0: Download the Generator (One-Time Setup)
+1. From the **[Latest Release](https://github.com/lambda3141/offlinexray.koplugin/releases/latest)** page, download **`epub-xray.zip`**.
+2. Unzip it somewhere convenient on your computer (for example, on your Desktop). Inside the **`epub-xray/`** folder you will see:
 
 ```text
-offlinexray.koplugin/
-└── epub-xray/
-    ├── inbox/     <-- Put your .epub books here
-    ├── work/      <-- Temporary progress & checkpoints (safe to leave alone)
-    ├── output/    <-- Finished X-Ray files appear here!
-    ├── scripts/   <-- Python helper scripts
-    ├── prompts/   <-- Instructions for the AI
-    └── workflows/ <-- Automation script for Antigravity
+epub-xray/
+├── inbox/     <-- Put your .epub books here
+├── work/      <-- Temporary progress & checkpoints (safe to leave alone)
+├── output/    <-- Finished X-Ray files appear here!
+├── scripts/   <-- Python helper scripts
+├── prompts/   <-- Instructions for the AI
+└── workflows/ <-- Automation script for Antigravity
 ```
 
 ### Step 1: Drop Your Book into `inbox/`
-Copy your DRM-free `.epub` file into `offlinexray.koplugin/epub-xray/inbox/`.
+Copy your DRM-free `.epub` file into `epub-xray/inbox/`.
 
 For example:
 ```text
@@ -95,7 +95,7 @@ epub-xray/inbox/Dune.epub
 1. **One-time skill install:** Copy the folder `epub-xray/.agents/skills/epub-xray/` into your global Antigravity skills folder:
    - **Windows:** `C:\Users\<YourUsername>\.gemini\config\skills\epub-xray\`
    - **Mac / Linux:** `~/.gemini/config/skills/epub-xray/`
-   - Open `SKILL.md` inside that copied folder and replace `<repo_root>` with the actual path to your `offlinexray.koplugin` folder (or simply open the `offlinexray.koplugin` folder directly as your workspace in Antigravity, where `.agents/skills/epub-xray/` is discovered automatically).
+   - Open `SKILL.md` inside that copied folder and replace `<repo_root>/epub-xray` with the actual path to your `epub-xray` folder (or simply open the `epub-xray` folder directly as your workspace in Antigravity, where `.agents/skills/epub-xray/` is discovered automatically).
 2. Start a **new chat** in Antigravity.
 3. Type:
    ```text
@@ -109,7 +109,7 @@ epub-xray/inbox/Dune.epub
    - Builds and validates your final `xray_cache.json`.
 
 #### Option B: Using Claude Code
-1. Open your terminal inside the `offlinexray.koplugin/epub-xray/` folder.
+1. Open your terminal inside the `epub-xray/` folder.
 2. Start Claude Code (`claude`).
 3. Type:
    ```text

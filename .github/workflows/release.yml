@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Python pipeline unit tests
+        run: |
+          python3 -m unittest discover -s epub-xray/tests -v
+
+      - name: Package offlinexray.koplugin.zip
+        run: |
+          rm -rf build offlinexray.koplugin.zip
+          mkdir -p build/offlinexray.koplugin
+          cp _meta.lua main.lua localization_xray.lua xray_*.lua README.md LICENSE build/offlinexray.koplugin/
+          cp -r assets languages prompts build/offlinexray.koplugin/
+          (cd build && zip -r ../offlinexray.koplugin.zip offlinexray.koplugin)
+          unzip -l offlinexray.koplugin.zip
+
+      - name: Package epub-xray.zip
+        run: |
+          rm -rf build_gen epub-xray.zip
+          mkdir -p build_gen
+          cp -r epub-xray build_gen/epub-xray
+          find build_gen/epub-xray -name "__pycache__" -type d -exec rm -rf {} +
+          find build_gen/epub-xray -name "*.pyc" -delete
+          (cd build_gen && zip -r ../epub-xray.zip epub-xray)
+          unzip -l epub-xray.zip
+
+      - name: Extract release notes from CHANGELOG.md
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'EOF'
+          import os, pathlib, re
+
+          tag = os.environ["TAG_NAME"]
+          version = tag.lstrip("v")
+          changelog = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          pattern = rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)"
+          match = re.search(pattern, changelog, flags=re.MULTILINE | re.DOTALL)
+          notes = match.group(1).strip() if match else f"Release {tag}."
+          pathlib.Path("release_notes.md").write_text(notes + "\n", encoding="utf-8")
+          print(notes)
+          EOF
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            offlinexray.koplugin.zip
+            epub-xray.zip
+          body_path: release_notes.md
+          generate_release_notes: false
